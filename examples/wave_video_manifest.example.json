@@ -1,0 +1,26 @@
+[
+  {
+    "id": "VID01",
+    "kind": "video",
+    "mode": "t2v",
+    "output_filename": "VID01_alley_dolly_16x9.mp4",
+    "model": "omni-1.2-flash",
+    "aspect": "16:9",
+    "duration": 6,
+    "resolution": "720p",
+    "max_credits": 50,
+    "prompt": "Slow steady forward dolly shot down a rain-soaked neon alley at twilight, raindrops rippling in glowing puddles, subtle distant steam rising from street vents, cinematic 24fps look, ambient rain sound only."
+  },
+  {
+    "id": "VID02",
+    "kind": "video",
+    "mode": "i2v",
+    "output_filename": "VID02_artisan_motion_16x9.mp4",
+    "model": "veo-lite",
+    "aspect": "16:9",
+    "duration": 6,
+    "max_credits": 40,
+    "initial_frame": "./refs/IMG01_cyber_street_16x9.png",
+    "prompt": "Gentle camera push-in while warm neon signs flicker softly and mist drifts slowly across the wet street, natural physical motion, no subtitles, no watermark."
+  }
+]

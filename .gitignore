@@ -1,0 +1,36 @@
+# Local secrets & user config
+config.json
+.env
+.env.*
+*.key
+*.token
+
+# Runtime workspace & generated media
+workspace/
+outputs/
+final/
+waves/
+ego-rounds/
+music/
+stems/
+dist/
+release/
+_archive_prev/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.wav
+*.srt
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db

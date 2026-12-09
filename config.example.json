@@ -1,0 +1,31 @@
+{
+  "gflow": {
+    "profile": "default",
+    "project": null,
+    "project_name": null,
+    "default_image_model": "nano2",
+    "default_video_model": "omni-1.2-flash",
+    "default_image_aspect": "16:9",
+    "default_video_aspect": "16:9",
+    "default_max_credits_per_video": 50,
+    "jitter": "2-5",
+    "browser_visibility": "auto"
+  },
+  "wave": {
+    "image_wave_size": 4,
+    "video_wave_size": 2,
+    "ego_max_tabs": 3
+  },
+  "ego": {
+    "executable": "ego-browser",
+    "default_url": "https://labs.google/fx/tools/flow",
+    "space_prefix": "gflow-wave"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_volume": 0.35,
+    "min_clip_sec": 2.0,
+    "max_clip_sec": 5.0,
+    "suno_api_base_url": null
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "IMG01",
+    "kind": "image",
+    "output_filename": "IMG01_cyber_street_16x9.png",
+    "model": "nano2",
+    "aspect": "16:9",
+    "count": 1,
+    "prompt": "Cinematic wide shot of a rain-slicked neon cybernetic alley at dusk, warm amber reflections on wet asphalt, shallow depth of field, natural film grain, no text, no watermark."
+  },
+  {
+    "id": "IMG02",
+    "kind": "image",
+    "output_filename": "IMG02_hero_portrait_9x16.png",
+    "model": "nano-pro",
+    "aspect": "9:16",
+    "count": 2,
+    "prompt": "Editorial studio portrait of a young ceramic artist holding a matte celadon vase, soft northern window lighting, crisp fabric texture, clean neutral plaster background, no text."
+  },
+  {
+    "id": "IMG03",
+    "kind": "image",
+    "output_filename": "IMG03_product_flatlay_1x1.png",
+    "model": "nano2-lite",
+    "aspect": "1:1",
+    "count": 1,
+    "prompt": "Minimalist top-down studio product photography of matte black wireless headphones resting on travertine stone with soft directional shadow, clean commercial aesthetic."
+  }
+]
