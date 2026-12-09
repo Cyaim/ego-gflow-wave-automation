@@ -31,15 +31,32 @@ python "<SKILL_DIR>/scripts/audio_beat_analyzer.py" ./bgm.mp3 --min-clip 2.0 --m
 - `beat_times` / `strong_beats`（基于局部自适应阈值 Spectral Flux 的精准重拍列表）
 - `cut_plan`：每段自动对齐 Drop 或最强节拍的切片起止时间，可直接交给 `beat-cut` 消费；同步导出的 `.srt` 标记轨可直接拖进**剪映 / Premiere / DaVinci Resolve** 对拍精修。
 
-### 2. 一键按节拍自动混剪视频成片（`beat-cut`）
+### 2. 一键按节拍自动混剪视频成片（`beat-cut`，支持剧场级转场/多段原声/字幕/片尾卡）
 
-把 `gflow` / `ego(lite)` 批量波次产出的视频片段文件夹 + 配乐直接按 `cut_plan` 自动卡点拼接、统一画幅与帧率并做 `-14 LUFS` 响度标准化：
-
+基础版（硬切卡点 + BGM `-14 LUFS`）：
 ```powershell
 python "<SKILL_DIR>/scripts/audio_workbench.py" beat-cut ./final_clips --bgm ./bgm.mp3 --out ./deliverables/highlight_1080p.mp4 --size 1920x1080 --fps 30
 ```
 
-- 若已提前生成并微调过分析文件，可加 `--analysis-json ./bgm_beat_analysis.json` 复用精确剪辑表；
+剧场版 PV 全功能一键出片（`--xfade` 平滑转场 + `--polish` 电影调色锐化 + `--voices-json` 多句定时原声自动闪避混音 + `--auto-ass` 自定义字体下三分之一字幕烧录 + `--end-card-title` 片尾落版卡）：
+```powershell
+python "<SKILL_DIR>/scripts/audio_workbench.py" beat-cut ./final_clips \
+  --bgm ./bgm.mp3 \
+  --analysis-json ./bgm_beat_analysis.json \
+  --out ./deliverables/act01_pv_1080p.mp4 \
+  --size 1920x1080 --fps 30 --xfade 0.35 --transition fade --polish \
+  --voices-json ./examples/voices_timeline.example.json \
+  --auto-ass --out-ass ./deliverables/act01_pv.ass \
+  --fonts-dir ./fonts --font-name "Source Han Serif SC" \
+  --top-tag "第一幕 · 周目一 | ACT 01" \
+  --end-card-title "魔法少女的魔女审判" \
+  --end-card-sub "第一幕 · 周目一 终" \
+  --end-card-eng "ACT 01 FINALE" \
+  --end-card-dur 5.0
+```
+
+- 在 `analysis_json` 的 `cut_plan[]` 中可为单段指定 `"transition": "fadeblack"` / `"fadewhite"` 覆盖全局 `--transition`；
+- 若已手修 `.ass` 文件，可改传 `--ass ./custom.ass --fonts-dir ./fonts` 直接烧录；
 - 竖屏短视频（抖音 / Reels / Shorts）将 `--size` 改为 `1080x1920`。
 
 ### 3. 口播 + BGM 自动闪避混音与响度标准化（`mix`）

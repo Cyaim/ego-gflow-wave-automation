@@ -1,0 +1,16 @@
+[
+  {
+    "start": 0.75,
+    "file": "./voices/line_01.ogg",
+    "gain_db": 2.0,
+    "speaker": "主角",
+    "text": "这里是……哪里？"
+  },
+  {
+    "start": 5.20,
+    "file": "./voices/line_02.ogg",
+    "gain_db": 2.5,
+    "speaker": "神秘人",
+    "text": "审判，现在正式开始。"
+  }
+]

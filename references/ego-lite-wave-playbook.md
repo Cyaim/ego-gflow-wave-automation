@@ -120,7 +120,18 @@ const download = await dlPromise;
 await download.saveAs("C:/abs/path/outputs/IMG01_recovered.png");
 ```
 
-### 6. 波次全部收尾（必须在新一轮执行）
+### 6. 一键 0 额外积分捞回 Flow 超时未入本地库的已扣费视频（`emit-flow-recover`）
+当 `gflow` 提交后因回包超时返回 `charged: maybe`、`gflow.db` 无该条 `media_id` 但余额已扣时，直接运行：
+```powershell
+python "<SKILL_DIR>/scripts/ego_wave_bridge.py" emit-flow-recover \
+  --project-id "<FLOW_PROJECT_UUID>" \
+  --index 0 \
+  --out-mp4 ./outputs/recovered_clip.mp4 \
+  --execute
+```
+该命令会自动在独立 `TaskSpace` 打开 Flow 项目页 → 切到 `Videos` 标签 → 点开第 `index` 条（`0` 为最新）→ 提取预签名直链 → 自动关闭 `TaskSpace` → 通过 `requests` 校验落盘并删除临时链接文件。
+
+### 7. 波次全部收尾（必须在新一轮执行）
 ```js
 const task = await useTaskSpace("gflow-wave-01");
 await task.finish({ keep: [] });

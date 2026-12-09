@@ -7,7 +7,7 @@
 [![gflow MCP / CLI](https://img.shields.io/badge/Google%20Flow-gflow%20MCP%20%2F%20CLI-4285F4.svg)](#双引擎分工架构)
 [![ego(lite) Browser](https://img.shields.io/badge/Browser-ego(lite)%20TaskSpace-111827.svg)](https://lite.ego.app/)
 [![Audio Beat-Sync](https://img.shields.io/badge/Audio-BPM%20%2F%20Drop%20%2F%20Beat--Cut-ff6b35.svg)](#5-独立专业音频与配乐卡点成片完全离线-0-费用--可选-byok-suno)
-[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-16a34a.svg)](https://github.com/Cyaim/ego-gflow-wave-automation/releases/latest)
+[![Release v1.1.0](https://img.shields.io/badge/Release-v1.1.0-16a34a.svg)](https://github.com/Cyaim/ego-gflow-wave-automation/releases/latest)
 
 一套可直接交给 AI Agent（**Antigravity / Claude Code / Codex / Cursor / Gemini CLI**）调用的 **「`ego(lite)` 浏览器执行层 + `gflow`（Google Flow：Nano Banana 生图 / Omni & Veo 视频）+ 独立专业音画卡点引擎」全链路自动化生产 Skill 与工具包**。
 
@@ -76,7 +76,7 @@ git clone https://github.com/Cyaim/ego-gflow-wave-automation.git ~/.cursor/skill
 
 ### 方式 2：免 Git 下载 Release ZIP 包
 
-前往 [Releases](https://github.com/Cyaim/ego-gflow-wave-automation/releases/latest) 下载 `ego-gflow-wave-automation-v1.0.0.zip`，解压后将里面的 `ego-gflow-wave-automation` 文件夹放到上述任意 `skills/` 目录即可自动加载。
+前往 [Releases](https://github.com/Cyaim/ego-gflow-wave-automation/releases/latest) 下载最新版 `ego-gflow-wave-automation-v1.1.0.zip`，解压后将里面的 `ego-gflow-wave-automation` 文件夹放到上述任意 `skills/` 目录即可自动加载。
 
 ### 安装依赖与环境自检（零扣费）
 
@@ -132,6 +132,9 @@ python scripts/ego_wave_bridge.py emit-wave --space "gflow-wave-01" --manifest .
 # 带浏览器 Cookie 的缺失资产补下（弥补 gflow download 仅支持视频的缺口）
 python scripts/ego_wave_bridge.py emit-harvest --space "gflow-wave-01" --urls-json ./workspace/missing_urls.json --save-dir ./workspace/outputs --out-dir ./workspace/ego-rounds --execute
 
+# 一键 0 额外积分捞回 Google Flow 项目里因回包超时未入本地库的已扣费视频
+python scripts/ego_wave_bridge.py emit-flow-recover --project-id "<FLOW_PROJECT_UUID>" --index 0 --out-mp4 ./workspace/outputs/recovered.mp4 --execute
+
 # 任务全部完成后销毁本轮 TaskSpace
 python scripts/ego_wave_bridge.py emit-finish --space "gflow-wave-01" --out-dir ./workspace/ego-rounds --execute
 ```
@@ -152,10 +155,16 @@ python scripts/qc_contact_sheet.py ./workspace/final --time 2.0 --cols 4 --out .
 # 分析任意本地音频/视频的 BPM、Drop、重拍点并导出卡点剪辑表与剪映/PR .srt 标记
 python scripts/audio_beat_analyzer.py ./bgm.mp3 --min-clip 2.0 --max-clip 4.5 --srt-markers ./bgm_markers.srt
 
-# 把波次产出的视频文件夹按 BGM 节拍自动卡点混剪为 1080p 成片（自动对齐 -14 LUFS）
-python scripts/audio_workbench.py beat-cut ./workspace/final --bgm ./bgm.mp3 --out ./workspace/deliverables/highlight_1080p.mp4 --size 1920x1080
+# 把波次产出的视频文件夹按 BGM 节拍自动卡点混剪为 1080p 成片（支持 xfade 转场、多句定时原声闪避、自定义字体字幕与片尾落版卡）
+python scripts/audio_workbench.py beat-cut ./workspace/final \
+  --bgm ./bgm.mp3 \
+  --out ./workspace/deliverables/highlight_1080p.mp4 \
+  --size 1920x1080 --xfade 0.35 --polish \
+  --voices-json examples/voices_timeline.example.json \
+  --auto-ass --fonts-dir ./fonts --top-tag "ACT 01 | 周目一" \
+  --end-card-title "项目主标题" --end-card-sub "第一幕 · 终"
 
-# 口播 + BGM 自动闪避混音（人声开口自动压低背景乐，输出 -14 LUFS）
+# 单独混音：口播 + BGM 自动闪避混音（人声开口自动压低背景乐，输出 -14 LUFS）
 python scripts/audio_workbench.py mix --video ./workspace/deliverables/highlight_1080p.mp4 --voice ./narration.mp3 --bgm ./bgm.mp3 --out ./workspace/deliverables/final_mixed.mp4
 
 # 可选：BYOK Suno 兼容定制配乐生成 + 自动节拍分析（零供应商锁定）
@@ -183,7 +192,8 @@ ego-gflow-wave-automation/
 ├── .gitignore                                 # 忽略运行产物、输出媒体、分发包与敏感文件
 ├── examples/
 │   ├── wave_image_manifest.example.json       # Nano Banana 生图波次示例
-│   └── wave_video_manifest.example.json       # Omni 1.2 / Veo Lite 视频波次示例
+│   ├── wave_video_manifest.example.json       # Omni 1.2 / Veo Lite 视频波次示例
+│   └── voices_timeline.example.json           # 多句定时原声对白与字幕时间轴示例
 ├── references/
 │   ├── gflow-platform-catalog.md              # gflow 全模型/MCP工具/积分规则与 RFC 9457 状态机
 │   ├── ego-lite-wave-playbook.md              # ego(lite) v2.2.1/v2.3+ 波次调度与 Windows .mjs 实战规范

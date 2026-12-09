@@ -64,7 +64,7 @@ description: >-
   - `retry` / `retry_after` 且 `charged == "no"`：安全自动重试（等待 `retry_after` 秒后再试）；
   - `reauth`：立即暂停，提示用户在终端执行 `gflow auth login --browser chrome`（或在 `ego(lite)` 调用 `await task.handOff()` 请用户手动登录），**绝不索要账号密码**；
   - `fix_input`（如内容审查 `ContentPolicyError` 或 `CreditCapExceededError`）：只把失败条目剥离进 `retry_manifest.json`，改写提示词或由用户确认预算后单独重跑；
-  - **`reconcile` 或 `charged` 为 `maybe` / `yes`**：**严禁自动重提！** 先查 `gflow_check_media` / `gflow data list` 或派 `ego(lite)` 打开 Flow 项目页核对是否已经成片扣费；若已成片未落盘，视频调用 `gflow_download_media`（0 积分），图片调用 `ego(lite)` `emit-harvest` 补下。
+  - **`reconcile` 或 `charged` 为 `maybe` / `yes`**：**严禁自动重提！** 先查 `gflow_check_media` / `gflow data list` 或派 `ego(lite)` 打开 Flow 项目页核对是否已经成片扣费；若本地库已有 `media_id`，视频调用 `gflow_download_media`（0 积分）；若本地库无记录但云端已扣费成片，直接运行 `ego_wave_bridge.py emit-flow-recover --project-id <uuid> --index 0 --out-mp4 <path> --execute`（0 额外积分）捞回；缺失图片调用 `ego_wave_bridge.py emit-harvest` 补下。
 
 ### 铁律 4：严格遵守 `flow.google.com` 同项目作用域与角色配对规则
 - 在 `flow.google.com` 账号上复用已入库的图像 UUID（`i2i --ref`、`video i2v` 首尾帧、`extend`、`edit`）时，必须传同一个 `--project <project_id>`；跨项目或未带字幕描述的 UUID 会报 `exit 36`。
@@ -88,7 +88,7 @@ description: >-
   python "<SKILL_DIR>/scripts/qc_contact_sheet.py" ./final --time 2.0 --cols 4 --out ./final/qc_contact_sheet.jpg --audit-json ./final/qc_audit.json
   ```
 - 用 `read_file` 查看 `qc_contact_sheet.jpg` 确认画面无崩坏、无错比例、无 `[NO AUDIO]` 异常后，再决定是否放行下一波或执行零积分 `1080p` / `2k` 超分。
-- 全部素材通过质检后，如需配乐卡点成片或口播闪避混音，按 [references/audio-beat-sync-playbook.md](./references/audio-beat-sync-playbook.md) 运行 `audio_beat_analyzer.py` + `audio_workbench.py`（`beat-cut` / `mix` / `extract` / `separate` / `suno`）。
+- 全部素材通过质检后，如需配乐卡点成片、多句原声闪避混音、自定义字体 ASS 字幕烧录与片尾落版卡，按 [references/audio-beat-sync-playbook.md](./references/audio-beat-sync-playbook.md) 运行 `audio_beat_analyzer.py` + `audio_workbench.py`（`beat-cut --xfade --polish --voices-json --auto-ass --end-card-title` / `mix` / `extract` / `separate` / `suno`）。
 
 ---
 
